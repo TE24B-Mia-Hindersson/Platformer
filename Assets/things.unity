@@ -299,7 +299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6ae2b38a6e68e4dbdea1c3521e615f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  health: 3
+  health: 30
 --- !u!1 &158744769
 GameObject:
   m_ObjectHideFlags: 0

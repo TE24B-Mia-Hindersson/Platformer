@@ -46,8 +46,6 @@ public class playercontroller : MonoBehaviour
     }
     void OnMove(InputValue value)
     {
-
-
         movementX = value.Get<Vector2>().x;
 
         if (movementX < 0)
