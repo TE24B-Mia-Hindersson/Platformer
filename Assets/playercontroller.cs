@@ -62,13 +62,19 @@ public class playercontroller : MonoBehaviour
         isshooting = value.isPressed;
     }
     void shoot()
+{
+    if (bluenotePrefab == null)
     {
-        GameObject bluenote = Instantiate(bluenotePrefab, shootingpoints.position, Quaternion.identity);
-
-        float direction = sr.flipX ? -1f : 1f;
-
-        bluenote.GetComponent<projectilebluenote>().SetDirection(direction);
+        Debug.LogError("bluenote missing");
+        return;
     }
+
+    GameObject bluenote = Instantiate(bluenotePrefab,shootingpoints.position,Quaternion.identity);
+
+    float direction = sr.flipX ? -1f : 1f;
+
+    bluenote.GetComponent<projectilebluenote>().SetDirection(direction);
+}
     void ChangeSprite(int spriteNumber)
     {
         sr.sprite = christineSprites[spriteNumber];

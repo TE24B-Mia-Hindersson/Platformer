@@ -23,6 +23,7 @@ public class projectilebluenote : MonoBehaviour
         direction = newDirection;
     }
 
+
 void OnTriggerEnter2D(Collider2D collision)
 {
     if (collision.CompareTag("phantom"))
@@ -35,6 +36,7 @@ void OnTriggerEnter2D(Collider2D collision)
         }
 
         Destroy(gameObject);
+        return;
     }
 }
 
