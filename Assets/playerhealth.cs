@@ -10,6 +10,22 @@ public class playerhealth : MonoBehaviour
     [SerializeField]
     Image[] hearts;
 
+
+    [SerializeField]
+    float deathHeight = -10f;
+
+    void Update()
+    {
+        if (transform.position.y < deathHeight)
+        {
+            Die();
+        }
+    }
+    public void Die()
+    {
+        Debug.Log("Christine has died!");
+        // Game Over 
+    }
     public void TakeDamage()
     {
         health--;
@@ -20,9 +36,9 @@ public class playerhealth : MonoBehaviour
 
         if (health <= 0)
         {
-            Debug.Log("Christine has died!");
-            //game over...
+            Die();
         }
+
     }
 
     void UpdateHearts()

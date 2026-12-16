@@ -17,22 +17,31 @@ public class phantomshooter : MonoBehaviour
 
     float shoottimer = 0f;
     SpriteRenderer sr;
+    [SerializeField]
+    float attackRange = 8f;
 
     void Update()
-{
-    if (player != null)
     {
-        LookAtPlayer();
-    }
+        if (player == null) return;
 
-    shoottimer -= Time.deltaTime;
+        float distance = Vector2.Distance(
+            transform.position,
+            player.position
+        );
 
-    if (shoottimer <= 0)
-    {
-        Shoot();
-        shoottimer = shootCooldown;
+        if (distance <= attackRange)
+        {
+            LookAtPlayer();
+
+            shoottimer -= Time.deltaTime;
+
+            if (shoottimer <= 0)
+            {
+                Shoot();
+                shoottimer = shootCooldown;
+            }
+        }
     }
-}
 
     void Shoot()
     {
@@ -54,19 +63,19 @@ public class phantomshooter : MonoBehaviour
         rednote.GetComponent<rednoteprojectile>().SetDirection(direction);
     }
     void Start()
-{
-    sr = GetComponentInChildren<SpriteRenderer>();
-}
-void LookAtPlayer()
-{
-    if (player.position.x < transform.position.x)
     {
-        sr.flipX = true;
+        sr = GetComponentInChildren<SpriteRenderer>();
     }
-    else
+    void LookAtPlayer()
     {
-        sr.flipX = false;
+        if (player.position.x < transform.position.x)
+        {
+            sr.flipX = true;
+        }
+        else
+        {
+            sr.flipX = false;
+        }
     }
-}
 }
 
